@@ -1,0 +1,32 @@
+﻿@model IEnumerable<AppEnvios.Models.Envios>
+
+<h2>Lista de Paquetes</h2>
+<a asp-action="Create" class="btn btn-primary">Nuevo Juego</a>
+<table class="table table-striped mt-3">
+	<thead>
+		<tr>
+			<th>Paquete</th>
+			<th>Cliente</th>
+			<th>Destinatarios</th>
+			<th>Envios</th>
+			<th>Acciones</th>
+		</tr>
+	</thead>
+
+	<tbody>
+		@foreach (var envios in Model)
+		{
+			<tr>
+				<td>@envios.Paquete</td>
+				<td>@envios.Cliente</td>
+				<td>@envios.Destinatario</td>
+				<td>@envios.Estado</td>
+				<td>
+					<a asp-action="Edit" asp-route-id="@envios.Id">Editar</a>
+					
+					<a asp-action="Delete" asp-route-id="@envios.Id">Eliminar</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

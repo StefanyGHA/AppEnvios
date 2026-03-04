@@ -1,0 +1,46 @@
+﻿@model IEnumerable<AppEnvios.Models.Envios>
+    @{
+        ViewData["Title"] = "Home Page";
+}
+
+<h2>
+    Envios Disponibles
+</h2>
+
+<div class="row">
+    @if (Model != null)
+    {
+        foreach (var envio in Model)
+        {
+            <div class="col-md-4">
+                <div class="card mb-3">
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            @envio.Paquete?.peso
+                        </h5>
+
+                        <p class="card-text">
+                            @envio.Cliente?.nombre
+                        </p>
+
+                        <p>
+                            <strong>Destinatario:</strong>
+                            @envio.Destinatario?.nombre
+                        </p>
+
+                        <p>
+                            <strong>Estado:</strong>
+                            @envio.Estado?.nombreEstado
+                        </p>
+
+                        <p>ClienteId: @envio.Cliente?.nombre</p>
+                        <p>DestinatarioId: @envio.Destinatario?.ciudad</p>
+                        <p>EstadoId: @envio.Estado?.descripcion</p>
+
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

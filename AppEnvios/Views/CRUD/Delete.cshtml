@@ -1,0 +1,15 @@
+﻿@model AppEnvios.Models.Envios
+
+  <h2>Eliminar Paquete</h2>
+
+<h4>¿Estas seguro que deseas eliminar el paquete?</h4>
+
+<div>
+	<stong>@Model.Paquete</stong> - $@Model.Cliente
+</div>
+
+<form asp-action="Delete">
+	<input type="hidden" asp-for="Id" />
+	<button type="submit" class="btn btn-danger">Eliminar</button>
+	<a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

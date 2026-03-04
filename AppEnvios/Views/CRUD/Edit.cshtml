@@ -1,0 +1,33 @@
+﻿@model AppEnvios.Models.Envios
+
+
+<h2>Editar Paquete</h2><br />
+
+<form asp-action="Edit">
+	<input type="hidden" asp-for="PaqueteId" />
+
+	<div>
+		<label>Paquete</label>
+		<input asp-for="Paquete" class="form-control" />
+		<span asp-validation-for="Paquete"></span>
+	</div>
+
+	<div>
+		<label>Cliente</label>
+		<input asp-for="Cliente" class="form-control" />
+		<span asp-validation-for="Cliente"></span>
+	</div>
+
+	<div>
+		<label>Destinatarios</label>
+		<input asp-for="Destinatario" class="form-control" />
+		<span asp-validation-for="Destinatario"></span>
+	</div>
+
+	<div>
+		<Label>Estado</Label>
+		<textarea asp-for="Estado" class="form-control"></textarea>
+	</div><br />
+
+	<button type="submit" class="btn btn-warning">Actualizar</button>
+</form>

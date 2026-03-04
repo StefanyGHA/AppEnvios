@@ -1,0 +1,31 @@
+﻿@model AppEnvios.Models.Envios
+
+<h2>Crear Envio</h2>
+
+<form asp-action="Create" method="post">
+	<div>
+		<label>Paquete</label>
+		<input asp-for="Paquete" class="form-control" />
+		<span asp-validation-for="Paquete"></span>
+	</div>
+
+	<div>
+		<label>Cliente</label>
+		<input asp-for="Cliente" class="form-control" />
+		<div asp-validation-summary="All" class="text-danger"></div>
+		<span asp-validation-for="Cliente"></span>
+	</div>
+
+	<div>
+		<label>Destinatario</label>
+		<input asp-for="Destinatario" class="form-control" />
+		<span asp-validation-for="Destinatario"></span>
+	</div>
+
+	<div>
+		<Label>Estado</Label>
+		<textarea asp-for="Estado" class="form-control"></textarea>
+	</div><br />
+
+	<button type="submit" class="btn btn-primary">Guardar</button>
+</form>
